@@ -70,7 +70,7 @@ Note:
 if语句进行判断是否为空
  [ "$name” = "" ] 
 等同于
-[ ! "$name" ]
+[ ! "$name" ] 或 
 [ -z "$name" ]    
 
 Note:
@@ -90,49 +90,89 @@ if [ "X$name" != "x" ]
 非0为假
 
 条件测试的写法：
+
 1、执行一个命令的结果
- if grep -q "rm" fs.sh;then 
+
+     if grep -q "rm" fs.sh;then 
 
 2、传回一个命令执行结果的相反值
- if ！grep -q "rm" fs.sh;then 
+
+     if ！grep -q "rm" fs.sh;then 
 
 3、使用复合命令（（算式））
- if ((a>b));then 
+
+     if ((a>b));then 
 
 4、使用bash关键字 [[判断式]]
- if [[ str > xyz ]];then 
+
+     if [[ str > xyz ]];then 
 
 5、使用内置命令：test 判断式
- if test "str" \> "xyz";then 
+
+     if test "str" \> "xyz";then 
 
 6、使用内置命令：[判断式]  类似test
- if [ "str" \> "xyz" ];then 
+
+     if [ "str" \> "xyz" ];then 
 
 7、使用-a -o进行逻辑组合
- [ -r filename -a -x filename ] 
+
+     [ -r filename -a -x filename ] 
 
 8、命令&&命令
- if grep -q "rm" fn.sh && [ $a -lt 100 ];then 
+
+     if grep -q "rm" fn.sh && [ $a -lt 100 ];then 
 
 9、命令||命令
- if grep -q "rm" fn.sh || [ $a -lt 100 ];then 
+
+     if grep -q "rm" fn.sh || [ $a -lt 100 ];then 
 
 
-示例脚本（
-写一段脚本，输入一个测验成绩，根据下面的标准，输出他的评分
-成绩（A-F）
-A: 90–100
-B: 80–89
-C: 70–79
-D: 60–69
-F: <60
-）
-            statement1
-            statement2
-            .....
-        else
-            statement3
-            statement4
-        fi
+示例脚本： 
+写一段脚本，输入一个测验成绩，根据下面的标准，输出他的评分 
+成绩（A-F） 
+A: 90–100 
+B: 80–89 
+C: 70–79 
+D: 60–69 
+F: <60 
+
+    #/bin/bash
+    #Verson:0.1
+    #Auther:lovelace
+    #Pragram:This pragram is calculation your grade
+    #import an argument
+    read -p "Please input your grade:" x
+    declare -i x
+    #jugemet $x value is none or not
+    if [ "$x" == "" ];then
+        echo "You don't input your grade...."
+        exit 5
+    fi
+    #jugement the gread level
+    if [[ "$x" -ge "90" && "$x" -le "100" ]];then
+        echo "Congratulation,Your grade is A."
+    elif [[ "$x" -ge "80" && "$x" -le "89" ]];then
+        echo "Good,Your grade is B."
+    elif [[ "$x" -ge "70" && "$x" -le "79" ]];then
+        echo "Ok.Your grade is C."
+    elif [[ "$x" -ge "60" && "$x" -le "69" ]];then
+        echo "Yeah,Your grade is D."
+    elif [[ "$x" -lt "60" ]];then
+        echo "Right,Your grade is F."
+    else
+        echo "Unknow argument...."
+
+运行结果：
+
+    [root@lovelace if]# ./grade.sh
+        Please input your grade:
+        You don't input your grade....
+    [root@lovelace if]# ./grade.sh
+        Please input your grade:53
+        Right,Your grade is F.
+    [root@lovelace if]# ./grade.sh
+        Please input your grade:88
+        Good,Your grade is B.
 
 
