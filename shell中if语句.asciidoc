@@ -152,3 +152,4 @@ elif [[ "$x" -ge "60" && "$x" -le "69" ]];then
 elif [[ "$x" -lt "60" ]];then
     echo "Right,Your grade is F."
 else
+    echo "Unknow argument...."
