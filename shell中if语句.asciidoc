@@ -132,17 +132,14 @@ F: <60
 #Verson:0.1
 #Auther:lovelace
 #Pragram:This pragram is calculation your grade
-
 #import an argument
 read -p "Please input your grade:" x
 declare -i x
-
 #jugemet $x value is none or not
 if [ "$x" == "" ];then
     echo "You don't input your grade...."
     exit 5
 fi
-
 #jugement the gread level
 if [[ "$x" -ge "90" && "$x" -le "100" ]];then
     echo "Congratulation,Your grade is A."
@@ -155,17 +152,3 @@ elif [[ "$x" -ge "60" && "$x" -le "69" ]];then
 elif [[ "$x" -lt "60" ]];then
     echo "Right,Your grade is F."
 else
-    echo "Unknow argument...."
-fi
-
-
-执行结果：
-[root@lovelace if]# ./grade.sh
-    Please input your grade:
-    You don't input your grade....
-[root@lovelace if]# ./grade.sh
-    Please input your grade:53
-    Right,Your grade is F.
-[root@lovelace if]# ./grade.sh
-    Please input your grade:88
-    Good,Your grade is B.
